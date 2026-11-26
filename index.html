@@ -35,7 +35,7 @@
   .grid.compare{grid-template-columns:repeat(2,minmax(0,1fr))}
   .card{background:white;border:1px solid var(--edge);border-radius:15px;padding:clamp(13px,2vw,24px);box-shadow:0 3px 14px #163e5410}
   h2{margin:0 0 13px;font-size:clamp(19px,3vw,25px);letter-spacing:-.025em}
-  .kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-bottom:16px}
+  .kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-bottom:16px}
   .kpi{background:#eaf4f8;border-radius:8px;padding:10px 9px;min-width:0}
   .kpi span{font-size:11px;color:var(--muted);display:block;margin-bottom:4px}
   .kpi b{font-size:clamp(12px,1.65vw,19px);overflow-wrap:anywhere}
@@ -169,7 +169,7 @@
     const multiplier = row.revenue == null ? '—' : decimal.format(row.revenue / row.spend) + '×';
     const conversion = percent(row.orders,total);
     const stages = [
-      ['Impressões',number(row.impressions),'Exibições dos anúncios'],
+      ['Impressões',number(row.impressions),sn(money(row.spend/total),'custo por conversão de contato')],
       ['Alcance somado',number(row.reach),'Meta + alcance disponível no Google'],
       ['Cliques',number(row.clicks),sn(percent(row.clicks,row.impressions),'dos anúncios exibidos')],
       ['Conversões de contato',number(total),sn(percent(total,row.clicks),'conversões / cliques')],
@@ -180,7 +180,6 @@
       <h2>${row.name}</h2>
       <div class="kpis">
         <div class="kpi"><span>Investimento</span><b>${money(row.spend)}</b></div>
-        <div class="kpi"><span>Custo por conversão de contato</span><b>${money(row.spend/total)}</b></div>
         <div class="kpi"><span>Faturamento CPF / mídia</span><b>${multiplier}</b></div>
       </div>
       <div class="funnel" aria-label="Etapas do funil e taxas">
