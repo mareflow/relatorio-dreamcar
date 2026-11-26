@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dreamcar | Painel de mídia e vendas</title>
+<style>
+  :root{color-scheme:light;--ink:#142e44;--muted:#4c6376;--navy:#092942;--blue:#08588c;--cyan:#0c7590;--edge:#d8e5eb;--paper:#fff;--wash:#f3f8fa}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--wash);color:var(--ink);font-family:Inter,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+  .wrap{max-width:1320px;margin:auto;padding-inline:clamp(14px,4vw,48px)}
+  header{background:var(--navy);color:white;border-bottom:3px solid #37c4db;padding:30px 0}
+  .brand{display:flex;align-items:center;gap:12px;color:#a3e4ee;font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+  .brand b{color:white;border-right:1px solid #6c899c;padding-right:12px}
+  h1{font-size:clamp(27px,5vw,45px);letter-spacing:-.04em;line-height:1.05;margin:16px 0 0}
+  main{padding-top:22px;padding-bottom:36px}
+  nav{display:flex;gap:4px;border-bottom:1px solid var(--edge);margin-bottom:22px}
+  button,select{font:inherit}
+  button{cursor:pointer}
+  :focus-visible{outline:3px solid #0082ac;outline-offset:3px}
+  nav button{color:var(--muted);background:none;border:0;padding:11px 15px;border-bottom:3px solid transparent;font-weight:650}
+  nav button[aria-selected="true"]{color:var(--blue);border-color:var(--blue)}
+  .toolbar{display:flex;align-items:end;flex-wrap:wrap;gap:12px 16px;margin:0 0 17px}
+  label.select{display:grid;gap:5px;font-size:12px;font-weight:650}
+  select{border:1px solid #b8cbd5;border-radius:8px;padding:9px 32px 9px 10px;background:white;color:var(--ink);min-height:42px}
+  .toggle{display:flex;align-items:center;gap:8px;min-height:42px;font-size:13px;font-weight:650}
+  .add-funnel,.remove-funnel{font-size:13px;font-weight:650;border:1px solid var(--blue);border-radius:8px;padding:9px 13px;min-height:42px}
+  .add-funnel{color:white;background:var(--blue)}
+  .add-funnel:hover{background:var(--navy)}
+  .remove-funnel{color:var(--blue);background:white}
+  .remove-funnel:hover{background:#eaf4f8}
+  .funnel-controls{display:flex;align-items:end;flex-wrap:wrap;gap:8px 12px;margin-bottom:16px}
+  .funnel-controls label{min-width:0;max-width:100%}
+  .funnel-controls select{max-width:100%}
+  .grid{display:grid;gap:16px}
+  .grid.compare{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .card{background:white;border:1px solid var(--edge);border-radius:15px;padding:clamp(13px,2vw,24px);box-shadow:0 3px 14px #163e5410}
+  h2{margin:0 0 13px;font-size:clamp(19px,3vw,25px);letter-spacing:-.025em}
+  .kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-bottom:16px}
+  .kpi{background:#eaf4f8;border-radius:8px;padding:10px 9px;min-width:0}
+  .kpi span{font-size:11px;color:var(--muted);display:block;margin-bottom:4px}
+  .kpi b{font-size:clamp(12px,1.65vw,19px);overflow-wrap:anywhere}
+  .funnel{--step-height:58px;min-width:0;display:grid;gap:2px}
+  .funnel-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(110px,28%);gap:7px;align-items:center;min-height:var(--step-height)}
+  .stage{position:relative;isolation:isolate;display:grid;place-content:center;text-align:center;height:var(--step-height);color:white;padding:1px 3px}
+  .stage::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--fill);clip-path:polygon(var(--top) 0,calc(100% - var(--top)) 0,calc(100% - var(--bottom)) 100%,var(--bottom) 100%);border-radius:0 0 45% 45% / 0 0 13% 13%}
+  .funnel-row:first-child .stage::before{border-radius:48% 48% 45% 45% / 26% 26% 13% 13%}
+  .stage span{font-size:clamp(10px,1.35vw,13px);line-height:1.05}
+  .stage strong{font-size:clamp(14px,2.25vw,23px);line-height:1.2}
+  .rate{color:var(--muted);font-size:11px;line-height:1.22}
+  .rate b{display:block;color:var(--blue);font-size:clamp(13px,1.9vw,20px);margin-bottom:2px}
+  .note{font-size:12px;line-height:1.55;color:var(--muted);margin:12px 0 0}
+  .summary{background:#ecf5fa;padding:10px;border-radius:8px;margin-top:12px;color:var(--ink)}
+  .ticket{margin-top:16px}
+  .subhead{color:var(--muted);font-size:13px;margin:-5px 0 13px;line-height:1.5}
+  .table-wrap{overflow:auto}
+  table{border-collapse:collapse;width:100%;font-size:13px}
+  th,td{padding:8px 10px;text-align:right;white-space:nowrap;border-bottom:1px solid #e2edf1}
+  th:first-child,td:first-child{text-align:left}
+  th{background:#eaf4f8;color:var(--blue);font-weight:700}
+  tbody tr:nth-child(even){background:#f6fafc}
+  tbody tr.mark{background:#e0f0f6}
+  .callout{display:flex;gap:9px;align-items:baseline;border-left:3px solid var(--cyan);background:#edf7f9;padding:10px 13px;margin:0 0 13px;font-size:13px;line-height:1.45}
+  .callout b{color:#075b70;white-space:nowrap}
+  .legend{display:flex;flex-wrap:wrap;gap:8px 17px;margin:8px 0 11px}
+  .chart-heading{font-size:15px;margin:22px 0 0}
+  .dot{display:inline-block;width:9px;height:9px;border-radius:2px;background:var(--swatch);margin-right:5px}
+  .chart-scroll{overflow:auto;padding-top:14px}
+  .chart{min-width:480px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;padding:6px 8px 8px;background:linear-gradient(#e8f0f4 1px,transparent 1px) 0 6px / 100% 44px;border-bottom:1px solid var(--edge)}
+  .month{display:grid;gap:8px}
+  .bars{height:176px;display:flex;align-items:end;justify-content:center;gap:4px;border-bottom:1px solid #b9cdd8}
+  .bar{position:relative;width:min(27%,34px);border-radius:4px 4px 0 0;background:var(--swatch);color:var(--ink)}
+  .bar b{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-size:10px;padding-bottom:3px}
+  .month-label{text-align:center;font-size:12px;font-weight:650;color:var(--muted)}
+  .series-table{margin-top:18px}
+  footer{margin-top:12px;padding:2px 0 0}
+  [hidden]{display:none!important}
+  @media(max-width:850px){.grid.compare{grid-template-columns:1fr}}
+  @media(max-width:420px){.funnel-row{grid-template-columns:minmax(0,1fr) 101px}.stage strong{font-size:13px}.stage span{font-size:10px}.funnel-controls select{width:100%}.funnel-controls .select{flex:1 1 140px}.callout{display:block}.callout b{display:block}}
+</style>
+<header><div class="wrap">
+  <div class="brand"><b>Maré Flow</b> Dreamcar Centro Automotivo</div>
+  <h1>Painel de mídia e vendas</h1>
+</div></header>
+<main class="wrap">
+  <nav role="tablist" aria-label="Visões do painel">
+    <button id="tab-funil" type="button" role="tab" aria-selected="true" aria-controls="funil">Funil e ticket</button>
+    <button id="tab-evolucao" type="button" role="tab" aria-selected="false" aria-controls="evolucao" tabindex="-1">Evolução mensal</button>
+  </nav>
+  <section id="funil" role="tabpanel" aria-labelledby="tab-funil">
+    <div class="toolbar">
+      <button class="add-funnel" id="adicionar-funil" type="button" aria-controls="paineis">+ Adicionar funil</button>
+    </div>
+    <div id="paineis" class="grid"></div>
+    <p class="note">O alcance soma Meta e Google e pode contar a mesma pessoa duas vezes. As conversões de contato somam as conversas iniciadas no Meta e as conversões principais de WhatsApp, conversas e ligações no Google. As solicitações de rota ficam fora da conta.</p>
+    <p class="note">A Dreamcar relata contatos mais qualificados. A taxa agregada divide os clientes únicos com OS faturada pelas conversões de contato do período. Um contato pode gerar mais de um evento, e os clientes CPF podem vir de qualquer origem. A taxa de fechamento dos anúncios exige o vínculo entre o contato, o orçamento e a OS.</p>
+    <section class="card ticket" aria-labelledby="ticket-heading">
+      <h2 id="ticket-heading">Ticket médio de pessoa física</h2>
+      <div class="callout"><b>−31,9% por OS</b><span>De R$ 3.594,67 em jan–mar para R$ 2.449,71 em set–nov. Novembro inclui dados até 25/11.</span></div>
+      <div class="table-wrap"><table>
+        <thead><tr><th scope="col">Mês</th><th scope="col">Clientes CPF</th><th scope="col">OS CPF</th><th scope="col">Ticket por cliente</th><th scope="col">Ticket por OS</th><th scope="col">Faturamento CPF</th></tr></thead>
+        <tbody id="tabela-ticket"></tbody>
+      </table></div>
+      <p class="note">Faturamento mensal estimado pela multiplicação do ticket por OS pelo número de OS. Os funis trimestrais usam os totais informados no relatório de faturamento.</p>
+    </section>
+  </section>
+  <section id="evolucao" role="tabpanel" aria-labelledby="tab-evolucao" hidden>
+    <section class="card">
+      <h2>Conversões, clientes e faturamento por mês</h2>
+      <p class="subhead">Conversões de contato do Google e do Meta e serviços faturados para pessoa física.</p>
+      <div class="legend">
+        <span class="toggle"><i class="dot" style="--swatch:#086a9b"></i>Conversões de contato</span>
+        <span class="toggle"><i class="dot" style="--swatch:#15816f"></i>Clientes CPF atendidos</span>
+      </div>
+      <div class="chart-scroll"><div id="grafico" class="chart" aria-hidden="true"></div></div>
+      <h3 class="chart-heading">Faturamento CPF</h3>
+      <div class="chart-scroll"><div id="grafico-faturamento" class="chart" aria-hidden="true"></div></div>
+      <div class="table-wrap series-table"><table>
+        <thead><tr><th scope="col">Mês</th><th scope="col">Conversões de contato</th><th scope="col">Clientes CPF atendidos</th><th scope="col">Faturamento CPF</th></tr></thead>
+        <tbody id="tabela-evolucao"></tbody>
+      </table></div>
+      <p class="note">Faturamento mensal estimado a partir do ticket por OS. Nov* inclui dados até 25/11.</p>
+    </section>
+  </section>
+  <footer class="note">Dados de 2026 · Windsor.ai e relatórios de faturamento e atendimentos da Dreamcar.</footer>
+</main>
+<script>
+  const whole = new Intl.NumberFormat('pt-BR');
+  const decimal = new Intl.NumberFormat('pt-BR', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+  const currency = new Intl.NumberFormat('pt-BR', {style: 'currency', currency: 'BRL'});
+  const number = value => whole.format(value);
+  const money = value => value == null ? '—' : currency.format(value);
+  const percent = (a, b) => decimal.format(100 * a / b) + '%';
+  const months = [
+    {id:'jan',name:'Janeiro',short:'Jan',impressions:147100,reach:64778,clicks:1789,meta:93,whatsapp:89,messages:32,calls:6,clients:59,orders:60,ticketClient:3667,ticketOrder:3605.89,spend:3525.60},
+    {id:'fev',name:'Fevereiro',short:'Fev',impressions:347162,reach:153095,clicks:1785,meta:124,whatsapp:78,messages:51,calls:5,clients:44,orders:49,ticketClient:4827.07,ticketOrder:4334.51,spend:3692.70},
+    {id:'mar',name:'Março',short:'Mar',impressions:258220,reach:127125,clicks:1942,meta:153,whatsapp:3,messages:80,calls:6,clients:56,orders:60,ticketClient:3192.04,ticketOrder:2979.24,spend:4058.68},
+    {id:'set',name:'Setembro',short:'Set',impressions:196759,reach:93910,clicks:3077,meta:181,whatsapp:90,messages:51,calls:4,clients:43,orders:48,ticketClient:3043.72,ticketOrder:2726.66,spend:6661.81},
+    {id:'out',name:'Outubro',short:'Out',impressions:173742,reach:81197,clicks:2582,meta:158,whatsapp:39,messages:33,calls:7,clients:61,orders:64,ticketClient:2643.28,ticketOrder:2519.38,spend:6001.81},
+    {id:'nov',name:'Novembro até 25/11',short:'Nov*',impressions:113334,reach:55422,clicks:1991,meta:114,whatsapp:23,messages:21,calls:4,clients:51,orders:55,ticketClient:2293.76,ticketOrder:2126.94,spend:4148.59}
+  ].map(month => ({
+    ...month,
+    revenue:Math.round(month.ticketOrder * month.orders * 100) / 100
+  }));
+  const googleConversions = row => row.whatsapp + row.messages + row.calls;
+  const contactConversions = row => row.meta + googleConversions(row);
+  const sum = (rows, key) => rows.reduce((total, row) => total + row[key], 0);
+
+  function period(id, name, rows, reach, clients, revenue, ticketOrder) {
+    const keys = ['impressions','clicks','meta','whatsapp','messages','calls','orders','spend'];
+    return {id,name,rows,reach,clients,revenue,ticketOrder,...Object.fromEntries(keys.map(key => [key,sum(rows,key)]))};
+  }
+  const periods = [
+    period('jan-mar','Janeiro a março',months.slice(0,3),267102,148,607498.42,3594.67),
+    period('set-nov','Setembro a novembro (até 25/11)',months.slice(3),176438,142,409101.81,2449.71)
+  ];
+  const views = [...months,...periods];
+  const byId = id => views.find(row => row.id === id);
+  const $ = id => document.getElementById(id);
+  const panels = $('paineis');
+  const selectedIds = ['jan'];
+  const sn = (value, hint) => '<b>' + value + '</b>' + hint;
+
+  const stageColors = ['#104977','#105e91','#116b9c','#1173a1','#0f7b9e','#087183'];
+  const boundaries = [0,5,10,15,20,22,24];
+
+  function funnel(row) {
+    const total = contactConversions(row);
+    const revenue = money(row.revenue);
+    const multiplier = row.revenue == null ? '—' : decimal.format(row.revenue / row.spend) + '×';
+    const conversion = percent(row.clients,total);
+    const stages = [
+      ['Impressões',number(row.impressions),'Exibições dos anúncios'],
+      ['Alcance somado',number(row.reach),'Meta + alcance disponível no Google'],
+      ['Cliques',number(row.clicks),sn(percent(row.clicks,row.impressions),'dos anúncios exibidos')],
+      ['Conversões de contato',number(total),sn(percent(total,row.clicks),'conversões / cliques')],
+      ['Clientes CPF atendidos',number(row.clients),sn(conversion,'conversões → CPF atendidos')],
+      ['Faturamento CPF',revenue,row.ticketOrder == null ? 'Ticket por OS indisponível' : sn(money(row.ticketOrder),'ticket médio por OS')]
+    ];
+    return `
+      <h2>${row.name}</h2>
+      <div class="kpis">
+        <div class="kpi"><span>Investimento</span><b>${money(row.spend)}</b></div>
+        <div class="kpi"><span>Custo por conversão de contato</span><b>${money(row.spend/total)}</b></div>
+        <div class="kpi"><span>Faturamento CPF / mídia</span><b>${multiplier}</b></div>
+      </div>
+      <div class="funnel" aria-label="Etapas do funil e taxas">
+        ${stages.map(([label,value,rate],index) => `<div class="funnel-row">
+          <div class="stage" style="--top:${boundaries[index]}%;--bottom:${boundaries[index+1]}%;--fill:${stageColors[index]}"><span>${label}</span><strong>${value}</strong></div>
+          <div class="rate">${rate}</div>
+        </div>`).join('')}
+      </div>
+      <p class="note summary"><strong>Meta</strong> · ${number(row.meta)} conversas iniciadas<br>
+        <strong>Google</strong> · ${number(googleConversions(row))} conversões de contato (${number(row.whatsapp)} WhatsApp, ${number(row.messages)} conversas e ${number(row.calls)} ligações)</p>
+      <p class="note"><strong>${conversion}</strong> de conversão agregada · ${number(row.clients)} clientes CPF com OS faturada / ${number(total)} conversões de contato.</p>
+      <p class="note">Faturamento CPF de todas as origens dividido pelo investimento total em mídia.</p>
+    `;
+  }
+
+  function renderFunnels() {
+    const multiple = selectedIds.length > 1;
+    panels.classList.toggle('compare',multiple);
+    panels.innerHTML = selectedIds.map((id,index) => `<article class="card">
+      <div class="funnel-controls">
+        <label class="select" for="periodo-${index}">Mês ou período${multiple ? ' do funil ' + (index + 1) : ''}
+          <select id="periodo-${index}" data-panel="${index}">
+            ${views.map(row => `<option value="${row.id}"${row.id === id ? ' selected' : ''}>${row.name}</option>`).join('')}
+          </select>
+        </label>
+        ${multiple ? `<button type="button" class="remove-funnel" data-remove="${index}" aria-label="Remover funil ${index + 1}">Remover</button>` : ''}
+      </div>
+      <div id="dados-${index}" aria-live="polite">${funnel(byId(id))}</div>
+    </article>`).join('');
+    renderTicketTable();
+  }
+
+  function renderTicketTable() {
+    const selected = selectedIds.map(byId);
+    const marked = selected.flatMap(row => row.rows ? row.rows.map(month => month.id) : [row.id]);
+    $('tabela-ticket').innerHTML = months.map(month => `<tr class="${marked.includes(month.id) ? 'mark' : ''}">
+      <th scope="row">${month.name}</th><td>${month.clients}</td><td>${month.orders}</td>
+      <td>${money(month.ticketClient)}</td><td>${money(month.ticketOrder)}</td><td>${money(month.revenue)}</td>
+    </tr>`).join('');
+  }
+
+  function renderChart(id, series, scale, format, tooltip = format) {
+    $(id).innerHTML = months.map(row=>`<div class="month"><div class="bars">${series.map(item=>{
+      const value = item.value(row);
+      return `<div class="bar" title="${row.name} · ${item.label} ${tooltip(value)}" style="--swatch:${item.color};height:${100*value/scale}%"><b>${format(value)}</b></div>`;
+    }).join('')}</div><div class="month-label">${row.short}</div></div>`).join('');
+  }
+
+  $('tabela-evolucao').innerHTML = months.map(row=>`<tr><th scope="row">${row.name}</th><td>${number(contactConversions(row))}</td><td>${number(row.clients)}</td><td>${money(row.revenue)}</td></tr>`).join('');
+  const tabs = [...document.querySelectorAll('[role="tab"]')];
+  function openTab(next) {
+    for (const tab of tabs) {
+      const active = tab === next;
+      tab.setAttribute('aria-selected',active);
+      tab.tabIndex = active ? 0 : -1;
+      $(tab.getAttribute('aria-controls')).hidden = !active;
+    }
+  }
+  tabs.forEach((tab,index)=>{
+    tab.addEventListener('click',()=>openTab(tab));
+    tab.addEventListener('keydown',event=>{
+      if (!['ArrowRight','ArrowLeft'].includes(event.key)) return;
+      event.preventDefault();
+      const next = tabs[1-index];
+      openTab(next);
+      next.focus();
+    });
+  });
+  $('adicionar-funil').addEventListener('click',() => {
+    const next = views.find(row => !selectedIds.includes(row.id)) ?? views[0];
+    selectedIds.push(next.id);
+    renderFunnels();
+    $('periodo-' + (selectedIds.length - 1)).focus();
+  });
+  panels.addEventListener('change',event => {
+    const select = event.target.closest('select[data-panel]');
+    if (!select) return;
+    const index = Number(select.dataset.panel);
+    selectedIds[index] = select.value;
+    $('dados-' + index).innerHTML = funnel(byId(select.value));
+    renderTicketTable();
+  });
+  panels.addEventListener('click',event => {
+    const button = event.target.closest('button[data-remove]');
+    if (!button || selectedIds.length < 2) return;
+    const index = Number(button.dataset.remove);
+    selectedIds.splice(index,1);
+    renderFunnels();
+    $('periodo-' + Math.min(index,selectedIds.length - 1)).focus();
+  });
+  renderFunnels();
+  renderChart('grafico', [
+    {label:'Conversões de contato',color:'#086a9b',value:contactConversions},
+    {label:'Clientes CPF atendidos',color:'#15816f',value:row=>row.clients}
+  ], 350, number);
+  const thousands = new Intl.NumberFormat('pt-BR', {maximumFractionDigits:1});
+  renderChart('grafico-faturamento', [
+    {label:'Faturamento CPF',color:'#08588c',value:row=>row.revenue}
+  ], 250000, value => 'R$ ' + thousands.format(value/1000) + ' mil', money);
+</script>
+</html>
