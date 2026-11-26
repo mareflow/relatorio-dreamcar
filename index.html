@@ -92,12 +92,12 @@
     </div>
     <div id="paineis" class="grid"></div>
     <p class="note">O alcance soma Meta e Google e pode contar a mesma pessoa duas vezes. As conversões de contato somam as conversas iniciadas no Meta e as conversões principais de WhatsApp, conversas e ligações no Google. As solicitações de rota ficam fora da conta.</p>
-    <p class="note">A Dreamcar relata contatos mais qualificados. A taxa agregada divide os clientes únicos com OS faturada pelas conversões de contato do período. Um contato pode gerar mais de um evento, e os clientes CPF podem vir de qualquer origem. A taxa de fechamento dos anúncios exige o vínculo entre o contato, o orçamento e a OS.</p>
+    <p class="note">A Dreamcar relata contatos mais qualificados. A taxa agregada divide as OS de CPF faturadas pelas conversões de contato do período. Uma pessoa pode ter mais de uma OS e os serviços podem vir de qualquer origem. A taxa de fechamento dos anúncios exige o vínculo entre o contato, o orçamento e a OS.</p>
     <section class="card ticket" aria-labelledby="ticket-heading">
       <h2 id="ticket-heading">Ticket médio de pessoa física</h2>
       <div class="callout"><b>−31,9% por OS</b><span>De R$ 3.594,67 em jan–mar para R$ 2.449,71 em set–nov. Novembro inclui dados até 25/11.</span></div>
       <div class="table-wrap"><table>
-        <thead><tr><th scope="col">Mês</th><th scope="col">Clientes CPF</th><th scope="col">OS CPF</th><th scope="col">Ticket por cliente</th><th scope="col">Ticket por OS</th><th scope="col">Faturamento CPF</th></tr></thead>
+        <thead><tr><th scope="col">Mês</th><th scope="col">OS de CPF faturadas</th><th scope="col">Ticket por OS</th><th scope="col">Faturamento CPF</th></tr></thead>
         <tbody id="tabela-ticket"></tbody>
       </table></div>
       <p class="note">Faturamento mensal estimado pela multiplicação do ticket por OS pelo número de OS. Os funis trimestrais usam os totais informados no relatório de faturamento.</p>
@@ -105,17 +105,17 @@
   </section>
   <section id="evolucao" role="tabpanel" aria-labelledby="tab-evolucao" hidden>
     <section class="card">
-      <h2>Conversões, clientes e faturamento por mês</h2>
+      <h2>Conversões, OS e faturamento por mês</h2>
       <p class="subhead">Conversões de contato do Google e do Meta e serviços faturados para pessoa física.</p>
       <div class="legend">
         <span class="toggle"><i class="dot" style="--swatch:#086a9b"></i>Conversões de contato</span>
-        <span class="toggle"><i class="dot" style="--swatch:#15816f"></i>Clientes CPF atendidos</span>
+        <span class="toggle"><i class="dot" style="--swatch:#15816f"></i>OS de CPF faturadas</span>
       </div>
       <div class="chart-scroll"><div id="grafico" class="chart" aria-hidden="true"></div></div>
       <h3 class="chart-heading">Faturamento CPF</h3>
       <div class="chart-scroll"><div id="grafico-faturamento" class="chart" aria-hidden="true"></div></div>
       <div class="table-wrap series-table"><table>
-        <thead><tr><th scope="col">Mês</th><th scope="col">Conversões de contato</th><th scope="col">Clientes CPF atendidos</th><th scope="col">Faturamento CPF</th></tr></thead>
+        <thead><tr><th scope="col">Mês</th><th scope="col">Conversões de contato</th><th scope="col">OS de CPF faturadas</th><th scope="col">Faturamento CPF</th></tr></thead>
         <tbody id="tabela-evolucao"></tbody>
       </table></div>
       <p class="note">Faturamento mensal estimado a partir do ticket por OS. Nov* inclui dados até 25/11.</p>
@@ -131,12 +131,12 @@
   const money = value => value == null ? '—' : currency.format(value);
   const percent = (a, b) => decimal.format(100 * a / b) + '%';
   const months = [
-    {id:'jan',name:'Janeiro',short:'Jan',impressions:147100,reach:64778,clicks:1789,meta:93,whatsapp:89,messages:32,calls:6,clients:59,orders:60,ticketClient:3667,ticketOrder:3605.89,spend:3525.60},
-    {id:'fev',name:'Fevereiro',short:'Fev',impressions:347162,reach:153095,clicks:1785,meta:124,whatsapp:78,messages:51,calls:5,clients:44,orders:49,ticketClient:4827.07,ticketOrder:4334.51,spend:3692.70},
-    {id:'mar',name:'Março',short:'Mar',impressions:258220,reach:127125,clicks:1942,meta:153,whatsapp:3,messages:80,calls:6,clients:56,orders:60,ticketClient:3192.04,ticketOrder:2979.24,spend:4058.68},
-    {id:'set',name:'Setembro',short:'Set',impressions:196759,reach:93910,clicks:3077,meta:181,whatsapp:90,messages:51,calls:4,clients:43,orders:48,ticketClient:3043.72,ticketOrder:2726.66,spend:6661.81},
-    {id:'out',name:'Outubro',short:'Out',impressions:173742,reach:81197,clicks:2582,meta:158,whatsapp:39,messages:33,calls:7,clients:61,orders:64,ticketClient:2643.28,ticketOrder:2519.38,spend:6001.81},
-    {id:'nov',name:'Novembro até 25/11',short:'Nov*',impressions:113334,reach:55422,clicks:1991,meta:114,whatsapp:23,messages:21,calls:4,clients:51,orders:55,ticketClient:2293.76,ticketOrder:2126.94,spend:4148.59}
+    {id:'jan',name:'Janeiro',short:'Jan',impressions:147100,reach:64778,clicks:1789,meta:93,whatsapp:89,messages:32,calls:6,orders:60,ticketOrder:3605.89,spend:3525.60},
+    {id:'fev',name:'Fevereiro',short:'Fev',impressions:347162,reach:153095,clicks:1785,meta:124,whatsapp:78,messages:51,calls:5,orders:49,ticketOrder:4334.51,spend:3692.70},
+    {id:'mar',name:'Março',short:'Mar',impressions:258220,reach:127125,clicks:1942,meta:153,whatsapp:3,messages:80,calls:6,orders:60,ticketOrder:2979.24,spend:4058.68},
+    {id:'set',name:'Setembro',short:'Set',impressions:196759,reach:93910,clicks:3077,meta:181,whatsapp:90,messages:51,calls:4,orders:48,ticketOrder:2726.66,spend:6661.81},
+    {id:'out',name:'Outubro',short:'Out',impressions:173742,reach:81197,clicks:2582,meta:158,whatsapp:39,messages:33,calls:7,orders:64,ticketOrder:2519.38,spend:6001.81},
+    {id:'nov',name:'Novembro até 25/11',short:'Nov*',impressions:113334,reach:55422,clicks:1991,meta:114,whatsapp:23,messages:21,calls:4,orders:55,ticketOrder:2126.94,spend:4148.59}
   ].map(month => ({
     ...month,
     revenue:Math.round(month.ticketOrder * month.orders * 100) / 100
@@ -145,13 +145,13 @@
   const contactConversions = row => row.meta + googleConversions(row);
   const sum = (rows, key) => rows.reduce((total, row) => total + row[key], 0);
 
-  function period(id, name, rows, reach, clients, revenue, ticketOrder) {
+  function period(id, name, rows, reach, revenue, ticketOrder) {
     const keys = ['impressions','clicks','meta','whatsapp','messages','calls','orders','spend'];
-    return {id,name,rows,reach,clients,revenue,ticketOrder,...Object.fromEntries(keys.map(key => [key,sum(rows,key)]))};
+    return {id,name,rows,reach,revenue,ticketOrder,...Object.fromEntries(keys.map(key => [key,sum(rows,key)]))};
   }
   const periods = [
-    period('jan-mar','Janeiro a março',months.slice(0,3),267102,148,607498.42,3594.67),
-    period('set-nov','Setembro a novembro (até 25/11)',months.slice(3),176438,142,409101.81,2449.71)
+    period('jan-mar','Janeiro a março',months.slice(0,3),267102,607498.42,3594.67),
+    period('set-nov','Setembro a novembro (até 25/11)',months.slice(3),176438,409101.81,2449.71)
   ];
   const views = [...months,...periods];
   const byId = id => views.find(row => row.id === id);
@@ -167,13 +167,13 @@
     const total = contactConversions(row);
     const revenue = money(row.revenue);
     const multiplier = row.revenue == null ? '—' : decimal.format(row.revenue / row.spend) + '×';
-    const conversion = percent(row.clients,total);
+    const conversion = percent(row.orders,total);
     const stages = [
       ['Impressões',number(row.impressions),'Exibições dos anúncios'],
       ['Alcance somado',number(row.reach),'Meta + alcance disponível no Google'],
       ['Cliques',number(row.clicks),sn(percent(row.clicks,row.impressions),'dos anúncios exibidos')],
       ['Conversões de contato',number(total),sn(percent(total,row.clicks),'conversões / cliques')],
-      ['Clientes CPF atendidos',number(row.clients),sn(conversion,'conversões → CPF atendidos')],
+      ['OS de CPF faturadas',number(row.orders),sn(conversion,'conversões → OS de CPF')],
       ['Faturamento CPF',revenue,row.ticketOrder == null ? 'Ticket por OS indisponível' : sn(money(row.ticketOrder),'ticket médio por OS')]
     ];
     return `
@@ -191,7 +191,7 @@
       </div>
       <p class="note summary"><strong>Meta</strong> · ${number(row.meta)} conversas iniciadas<br>
         <strong>Google</strong> · ${number(googleConversions(row))} conversões de contato (${number(row.whatsapp)} WhatsApp, ${number(row.messages)} conversas e ${number(row.calls)} ligações)</p>
-      <p class="note"><strong>${conversion}</strong> de conversão agregada · ${number(row.clients)} clientes CPF com OS faturada / ${number(total)} conversões de contato.</p>
+      <p class="note"><strong>${conversion}</strong> de conversão agregada · ${number(row.orders)} OS de CPF faturadas / ${number(total)} conversões de contato.</p>
       <p class="note">Faturamento CPF de todas as origens dividido pelo investimento total em mídia.</p>
     `;
   }
@@ -217,8 +217,8 @@
     const selected = selectedIds.map(byId);
     const marked = selected.flatMap(row => row.rows ? row.rows.map(month => month.id) : [row.id]);
     $('tabela-ticket').innerHTML = months.map(month => `<tr class="${marked.includes(month.id) ? 'mark' : ''}">
-      <th scope="row">${month.name}</th><td>${month.clients}</td><td>${month.orders}</td>
-      <td>${money(month.ticketClient)}</td><td>${money(month.ticketOrder)}</td><td>${money(month.revenue)}</td>
+      <th scope="row">${month.name}</th><td>${number(month.orders)}</td>
+      <td>${money(month.ticketOrder)}</td><td>${money(month.revenue)}</td>
     </tr>`).join('');
   }
 
@@ -229,7 +229,7 @@
     }).join('')}</div><div class="month-label">${row.short}</div></div>`).join('');
   }
 
-  $('tabela-evolucao').innerHTML = months.map(row=>`<tr><th scope="row">${row.name}</th><td>${number(contactConversions(row))}</td><td>${number(row.clients)}</td><td>${money(row.revenue)}</td></tr>`).join('');
+  $('tabela-evolucao').innerHTML = months.map(row=>`<tr><th scope="row">${row.name}</th><td>${number(contactConversions(row))}</td><td>${number(row.orders)}</td><td>${money(row.revenue)}</td></tr>`).join('');
   const tabs = [...document.querySelectorAll('[role="tab"]')];
   function openTab(next) {
     for (const tab of tabs) {
@@ -274,7 +274,7 @@
   renderFunnels();
   renderChart('grafico', [
     {label:'Conversões de contato',color:'#086a9b',value:contactConversions},
-    {label:'Clientes CPF atendidos',color:'#15816f',value:row=>row.clients}
+    {label:'OS de CPF faturadas',color:'#15816f',value:row=>row.orders}
   ], 350, number);
   const thousands = new Intl.NumberFormat('pt-BR', {maximumFractionDigits:1});
   renderChart('grafico-faturamento', [
